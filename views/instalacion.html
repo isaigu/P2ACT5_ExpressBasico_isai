@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instalación de Git | Isai</title>
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+
+  <nav>
+    <span class="logo">Tutorial Git</span>
+    <a href="/">Inicio</a>
+    <a href="/instalacion">Instalación</a>
+    <a href="/estados">Estados</a>
+    <a href="/uso">Uso</a>
+  </nav>
+
+  <div class="contenedor">
+    <div class="tarjeta">
+      <h1>Instalación de Git</h1>
+      <p>Git es un sistema de control de versiones que nos permite guardar el
+         historial de cambios de nuestros proyectos. Antes de usarlo hay que instalarlo.</p>
+
+      <h2>1. Descargar Git</h2>
+      <p>Ve al sitio oficial de Git y descarga el instalador correspondiente a tu
+         sistema operativo (Windows, macOS o Linux).</p>
+
+      <!-- COLOCA AQUÍ TU IMAGEN: public/img/instalacion1.jpg -->
+      <img src="/img/descargargit.png" alt="Descarga de Git" class="imagen">
+      <p class="leyenda">Figura 1. Página de descarga de Git.</p>
+
+      <h2>2. Ejecutar el instalador</h2>
+      <p>Abre el archivo descargado y sigue los pasos del asistente. En la mayoría
+         de los casos puedes dejar las opciones por defecto.</p>
+
+      <!-- COLOCA AQUÍ TU IMAGEN: public/img/instalacion2.jpg -->
+      <img src="/img/instalacion.png" alt="Asistente de instalación" class="imagen">
+      <p class="leyenda">Figura 2. Asistente de instalación de Git.</p>
+
+      <h2>3. Verificar la instalación</h2>
+      <p>Abre una terminal y escribe el siguiente comando para confirmar que Git
+         quedó instalado correctamente:</p>
+      <div class="codigo">git --version</div>
+
+      <!-- COLOCA AQUÍ TU IMAGEN: public/img/instalacion3.jpg -->
+      <img src="/img/version.png" alt="Verificación de versión de Git" class="imagen">
+      <p class="leyenda">Figura 3. Verificando la versión instalada.</p>
+
+      <h2>4. Configuración inicial</h2>
+      <p>Configura tu nombre y correo, ya que Git los usa para identificar quién
+         hace cada cambio:</p>
+         <p>La configuración del nombre y correo en Git es uno de los primeros pasos al instalar la herramienta. Gracias a esta información, Git puede identificar correctamente al autor de cada cambio, mantener un historial organizado y facilitar la colaboración en proyectos de desarrollo de software.</p>
+      <div class="codigo">git config --global user.name "Tu Nombre"<br>git config --global user.email "tucorreo@ejemplo.com"</div>
+      <img src="/img/correogit.png" alt="configuracion de nombre y correo" class="imagen">
+      <p class="leyenda">correo y nombre configurados.</p>
+    </div>
+  </div>
+ 
+  <footer>
+    <p>Tutorial de git</p>
+  </footer>
+
+</body>
+</html>

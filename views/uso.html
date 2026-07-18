@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uso de Git | Isai</title>
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+
+  <nav>
+    <span class="logo">Tutorial Git</span>
+    <a href="/">Inicio</a>
+    <a href="/instalacion">Instalación</a>
+    <a href="/estados">Estados</a>
+    <a href="/uso">Uso</a>
+  </nav>
+
+  <div class="contenedor">
+    <div class="tarjeta">
+      <h1>Uso básico de Git</h1>
+      <p>Estos son los comandos que usarás con más frecuencia en tu flujo de trabajo diario.</p>
+
+      <h2>1. Iniciar un repositorio</h2>
+      <p>Convierte una carpeta en un repositorio de Git:</p>
+      <div class="codigo">git init</div>
+
+      <!-- COLOCA AQUÍ TU IMAGEN: public/img/uso1.jpg -->
+      <img src="/img/gitinit.png" alt="git init" class="imagen">
+      <p class="leyenda">Figura 1. Inicializando un repositorio.</p>
+
+      <h2>2. Agregar archivos al staging</h2>
+      <p>Marca los cambios para el próximo commit:</p>
+      <div class="codigo">git add nombre-archivo.txt<br>git add .   &nbsp;&nbsp;# agrega todos los archivos</div>
+
+      <h2>3. Confirmar cambios (commit)</h2>
+      <p>Guarda los cambios preparados con un mensaje descriptivo:</p>
+      <div class="codigo">git commit -m "Mi primer commit"</div>
+
+      <!-- COLOCA AQUÍ TU IMAGEN: public/img/uso2.jpg -->
+      <img src="/img/comit.png" alt="git commit" class="imagen">
+      <p class="leyenda">Figura 2. Realizando un commit.</p>
+
+      <h2>4. Ver el historial</h2>
+      <p>Muestra todos los commits realizados:</p>
+      <div class="codigo">git log</div>
+      <img src="/img/log.png" alt="git commit" class="imagen">
+
+      <h2>5. Trabajar con ramas</h2>
+      <p>Las ramas permiten trabajar en paralelo sin afectar el proyecto principal:</p>
+      <div class="codigo">git branch nueva-rama     &nbsp;&nbsp;# crear rama<br>git checkout nueva-rama   &nbsp;# cambiar de rama<br>git merge nueva-rama      &nbsp;&nbsp;# unir ramas</div>
+
+      <!-- COLOCA AQUÍ TU IMAGEN: public/img/uso3.jpg -->
+      <img src="/img/ramas.png" alt="ramas en git" class="imagen">
+      <p class="leyenda">Figura 3. el la imagen se ve como ya se creo la rama y aparece en la lista.</p>
+
+      <h2>6. Trabajar con repositorios remotos</h2>
+      <p>Un repositorio remoto es una copia de tu proyecto alojada en un servidor
+         (por ejemplo GitHub). Te permite compartir tu trabajo y colaborar con
+         otras personas.</p>
+      <p>Copiar un repositorio remoto a tu computadora:</p>
+      <div class="codigo">git clone URL</div>
+      <p>Descarga el proyecto completo (archivos, historial y ramas) y lo guarda
+         en una carpeta nueva con ese nombre. Además configura automáticamente
+         <code>origin</code> como el remoto por defecto, así que no necesitas
+         hacer <code>git init</code> ni <code>git remote add</code> después de clonar.</p>
+
+      <p>Ver los remotos configurados en tu repositorio:</p>
+      <div class="codigo">git remote -v</div>
+      <p>Muestra el nombre y la URL de cada remoto conectado, tanto para
+         descargar (<code>fetch</code>) como para subir (<code>push</code>).
+         Es útil para confirmar a qué servidor está apuntando tu proyecto antes
+         de hacer push.</p>
+
+      <p>Conectar el repositorio local con uno remoto:</p>
+      <div class="codigo">git remote add origin URL</div>
+      <p>Se usa cuando el repositorio nace en tu computadora (con <code>git init</code>)
+         y todavía no tiene un remoto asociado. <code>origin</code> es solo un alias;
+         podrías llamarlo de otra forma, pero por convención casi todos usan
+         <code>origin</code> para el remoto principal.</p>
+
+      <p>Enviar tus commits al remoto:</p>
+      <div class="codigo">git push origin main</div>
+      <p>Sube los commits que tienes localmente y que el remoto todavía no tiene.
+         Si alguien más ya subió cambios que tú no tienes descargados, Git rechaza
+         el push hasta que hagas <code>pull</code> primero.</p>
+
+      <p>Traer y fusionar los cambios del remoto:</p>
+      <div class="codigo">git pull origin main</div>
+      <p>Actualiza tu copia local con los commits nuevos que otras personas
+         subieron al remoto, integrándolos automáticamente en tu rama actual.</p>
+
+      <p>Descargar cambios remotos sin fusionarlos todavía:</p>
+      <div class="codigo">git fetch</div>
+      <p><code>git pull</code> es en realidad un atajo: internamente ejecuta
+         <code>git fetch</code> seguido de <code>git merge</code>. Por eso <code>fetch</code>
+         es más seguro cuando quieres revisar los cambios remotos (por ejemplo con
+         <code>git log origin/main</code>) antes de mezclarlos con tu trabajo.</p>
+
+      <h2>7. Deshacer y comparar cambios</h2>
+      <p>Nadie hace commits perfectos siempre. Git ofrece varias formas de corregir
+         el rumbo según qué tan lejos hayas llegado:</p>
+
+      <p>Comparar cambios que aún no están preparados:</p>
+      <div class="codigo">git diff</div>
+      <p>Muestra línea por línea qué cambió en tus archivos desde el último commit,
+         resaltando lo que se agregó y lo que se eliminó. Es la forma de revisar tu
+         trabajo antes de decidir si lo agregas al staging.</p>
+
+      <p>Descartar cambios locales de un archivo:</p>
+      <div class="codigo">git restore archivo.txt</div>
+      <p>Regresa el archivo a como estaba en el último commit, perdiendo los
+         cambios que hiciste. Úsalo cuando te equivocaste y quieres empezar de
+         nuevo sobre ese archivo.</p>
+
+      <p>Sacar un archivo del staging sin perder los cambios:</p>
+      <div class="codigo">git restore --staged archivo.txt</div>
+      <p>A diferencia del anterior, este comando no borra nada: solo mueve el
+         archivo de vuelta al Working Directory, por si lo agregaste al staging
+         por error pero quieres conservar el cambio.</p>
+
+      <p>Eliminar un archivo y registrarlo en el próximo commit:</p>
+      <div class="codigo">git rm archivo.txt</div>
+      <p>Borra el archivo físicamente y además prepara esa eliminación para el
+         siguiente commit. Si solo quieres dejar de rastrearlo pero conservarlo en
+         tu carpeta, usa <code>git rm --cached archivo.txt</code>.</p>
+
+      <p>Renombrar o mover un archivo:</p>
+      <div class="codigo">git mv viejo.txt nuevo.txt</div>
+      <p>Es un atajo equivalente a renombrar el archivo manualmente y luego
+         ejecutar <code>git add</code> sobre el nombre viejo y el nuevo; Git
+         registra el cambio como un renombrado en el historial.</p>
+
+      <p>Descartar TODOS los cambios no confirmados:</p>
+      <div class="codigo">git reset --hard HEAD</div>
+      <p><strong>Cuidado:</strong> <code>git reset --hard</code> es irreversible;
+         borra por completo los cambios que no hayas confirmado con un commit,
+         tanto en el Working Directory como en el Staging Area. Antes de usarlo,
+         confirma con <code>git status</code> que realmente quieres perder esos cambios.</p>
+
+      <h2>8. Guardar cambios temporalmente con stash</h2>
+      <p><code>git stash</code> guarda tus cambios sin confirmarlos en una especie
+         de "cajón" temporal, dejando el directorio de trabajo limpio. Es útil cuando
+         necesitas cambiar de rama rápidamente sin perder lo que estabas haciendo.</p>
+
+      <p>Guardar los cambios actuales:</p>
+      <div class="codigo">git stash</div>
+      <p>Toma todos los cambios del Working Directory y del Staging Area y los
+         guarda aparte, dejando tu último commit como si nada hubiera cambiado.
+         Ideal para cuando te piden revisar otra rama urgentemente a mitad de una tarea.</p>
+
+      <p>Ver los stash guardados:</p>
+      <div class="codigo">git stash list</div>
+      <p>Puedes acumular varios stash a la vez; este comando los lista en orden,
+         del más reciente al más antiguo, cada uno identificado como
+         <code>stash@{0}</code>, <code>stash@{1}</code>, etc.</p>
+
+      <p>Recuperar el último stash y eliminarlo de la lista:</p>
+      <div class="codigo">git stash pop</div>
+      <p>Aplica de nuevo los cambios guardados sobre tu Working Directory y borra
+         ese stash de la lista. Si prefieres aplicarlo sin borrarlo, usa
+         <code>git stash apply</code>.</p>
+
+      <h2>9. Etiquetas de versión</h2>
+      <p>Las etiquetas (<em>tags</em>) marcan un commit específico como un punto
+         importante del proyecto, por ejemplo una versión publicada (v1.0, v2.0).
+         A diferencia de una rama, una etiqueta no se mueve: siempre apunta al
+         mismo commit.</p>
+
+      <p>Crear una etiqueta:</p>
+      <div class="codigo">git tag v1.0</div>
+      <p>Marca el commit actual (el más reciente, HEAD) con el nombre <code>v1.0</code>.
+         Después puedes volver a ese punto exacto del proyecto usando
+         <code>git checkout v1.0</code>.</p>
+
+      <p>Listar todas las etiquetas:</p>
+      <div class="codigo">git tag</div>
+      <p>Muestra todas las versiones etiquetadas del proyecto, útil para ver
+         rápidamente qué releases se han publicado.</p>
+
+      <p>Enviar la etiqueta al repositorio remoto:</p>
+      <div class="codigo">git push origin v1.0</div>
+      <p>Por defecto, <code>git push</code> no sube las etiquetas junto con los
+         commits; hay que enviarlas explícitamente (o usar
+         <code>git push --tags</code> para enviarlas todas de una vez).</p>
+
+      <h2>10. Comandos rápidos de referencia</h2>
+      <table border="1">
+    <tr>
+        <th>Comando</th>
+        <th>Acción</th>
+    </tr>
+
+    <tr>
+        <td><code>git init</code></td>
+        <td>Inicializa un nuevo repositorio Git.</td>
+    </tr>
+
+    <tr>
+        <td><code>git config --global user.name "Nombre"</code></td>
+        <td>Configura el nombre del usuario.</td>
+    </tr>
+
+    <tr>
+        <td><code>git config --global user.email "correo@ejemplo.com"</code></td>
+        <td>Configura el correo electrónico del usuario.</td>
+    </tr>
+
+    <tr>
+        <td><code>git config --global --list</code></td>
+        <td>Muestra la configuración global de Git.</td>
+    </tr>
+
+    <tr>
+        <td><code>git status</code></td>
+        <td>Muestra el estado actual del repositorio.</td>
+    </tr>
+
+    <tr>
+        <td><code>git add .</code></td>
+        <td>Agrega todos los archivos modificados al área de preparación (staging).</td>
+    </tr>
+
+    <tr>
+        <td><code>git add nombre_archivo</code></td>
+        <td>Agrega un archivo específico al área de preparación.</td>
+    </tr>
+
+    <tr>
+        <td><code>git commit -m "Mensaje"</code></td>
+        <td>Guarda los cambios en el historial del repositorio.</td>
+    </tr>
+
+    <tr>
+        <td><code>git log</code></td>
+        <td>Muestra el historial completo de commits.</td>
+    </tr>
+
+    <tr>
+        <td><code>git log --oneline</code></td>
+        <td>Muestra el historial de commits en una sola línea.</td>
+    </tr>
+
+    <tr>
+        <td><code>git branch</code></td>
+        <td>Lista todas las ramas del repositorio.</td>
+    </tr>
+
+    <tr>
+        <td><code>git branch nombre-rama</code></td>
+        <td>Crea una nueva rama.</td>
+    </tr>
+
+    <tr>
+        <td><code>git checkout nombre-rama</code></td>
+        <td>Cambia a una rama existente.</td>
+    </tr>
+
+    <tr>
+        <td><code>git checkout -b nombre-rama</code></td>
+        <td>Crea una nueva rama y cambia a ella.</td>
+    </tr>
+
+    <tr>
+        <td><code>git switch nombre-rama</code></td>
+        <td>Cambia a una rama utilizando el comando moderno.</td>
+    </tr>
+
+    <tr>
+        <td><code>git switch -c nombre-rama</code></td>
+        <td>Crea una rama y cambia a ella utilizando el comando moderno.</td>
+    </tr>
+
+    <tr>
+        <td><code>git merge nombre-rama</code></td>
+        <td>Fusiona una rama con la rama actual.</td>
+    </tr>
+
+    <tr>
+        <td><code>git remote -v</code></td>
+        <td>Muestra los repositorios remotos configurados.</td>
+    </tr>
+
+    <tr>
+        <td><code>git remote add origin URL</code></td>
+        <td>Agrega un repositorio remoto.</td>
+    </tr>
+
+    <tr>
+        <td><code>git push origin main</code></td>
+        <td>Envía los cambios al repositorio remoto.</td>
+    </tr>
+
+    <tr>
+        <td><code>git push -u origin main</code></td>
+        <td>Sube la rama y la vincula con el repositorio remoto.</td>
+    </tr>
+
+    <tr>
+        <td><code>git pull origin main</code></td>
+        <td>Descarga e integra los cambios del repositorio remoto.</td>
+    </tr>
+
+    <tr>
+        <td><code>git clone URL</code></td>
+        <td>Clona un repositorio remoto en la computadora.</td>
+    </tr>
+
+    <tr>
+        <td><code>git fetch</code></td>
+        <td>Descarga los cambios del repositorio remoto sin fusionarlos.</td>
+    </tr>
+
+    <tr>
+        <td><code>git diff</code></td>
+        <td>Muestra las diferencias entre los archivos modificados y el último commit.</td>
+    </tr>
+
+    <tr>
+        <td><code>git restore nombre_archivo</code></td>
+        <td>Restaura un archivo a su estado anterior.</td>
+    </tr>
+
+    <tr>
+        <td><code>git rm nombre_archivo</code></td>
+        <td>Elimina un archivo del repositorio.</td>
+    </tr>
+
+    <tr>
+        <td><code>git mv archivo nuevo_nombre</code></td>
+        <td>Renombra o mueve un archivo.</td>
+    </tr>
+
+    <tr>
+        <td><code>git tag nombre_etiqueta</code></td>
+        <td>Crea una etiqueta para identificar una versión.</td>
+    </tr>
+
+    <tr>
+        <td><code>git stash</code></td>
+        <td>Guarda temporalmente los cambios sin hacer un commit.</td>
+    </tr>
+
+    <tr>
+        <td><code>git stash pop</code></td>
+        <td>Recupera los cambios guardados con <code>git stash</code>.</td>
+    </tr>
+
+    <tr>
+        <td><code>git reset --hard HEAD</code></td>
+        <td>Descarta todos los cambios no confirmados.</td>
+    </tr>
+
+    <tr>
+        <td><code>git help</code></td>
+        <td>Muestra la ayuda de Git y la descripción de sus comandos.</td>
+    </tr>
+</table>
+    </div>
+  </div>
+
+  <footer>
+    <p>Tutorial de git</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "p2act5_expressbasico_isai",
+  "version": "1.0.0",
+  "description": "Tutorial de Git servido con Express (Node.js)",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js"
+  },
+  "keywords": [
+    "express",
+    "git",
+    "tutorial",
+    "nodejs"
+  ],
+  "author": "Isai",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.22.2"
+  }
+}

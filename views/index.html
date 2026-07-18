@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tutorial de Git | Isai</title>
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+
+  <nav>
+    <span class="logo">Tutorial Git</span>
+    <a href="/">Inicio</a>
+    <a href="/instalacion">Instalación</a>
+    <a href="/estados">Estados</a>
+    <a href="/uso">Uso</a>
+  </nav>
+
+  <div class="contenedor">
+    <div class="tarjeta portada">
+      <h1>Tutorial de Git</h1>
+
+      <!-- COLOCA AQUÍ TU FOTO: guárdala en public/img/perfil.jpg -->
+      <img src="/img/icono.png" alt="Foto de Isai" class="foto-perfil">
+
+      <p>Elaborado por <strong>Isai</strong></p>
+      <p>Bienvenido a este tutorial básico de Git. Aquí aprenderás cómo
+         instalarlo, entender sus estados y usarlo en tu día a día como
+         desarrollador.  
+         <strong>Express</strong> en Node.js.</p>
+
+
+      <h2>¿Qué es Git?</h2>
+      <p>Git es un sistema de control de versiones distribuido creado por Linus Torvalds
+         en 2005. Registra el historial de cambios de un proyecto y permite que varias
+         personas colaboren sobre el mismo código sin perder ninguna versión.</p>
+
+      <h2>¿Para qué sirve?</h2>
+      <p>Cada vez que guardas un cambio con un <strong>commit</strong>, Git crea una
+         "fotografía" del proyecto en ese momento. Así puedes volver a versiones
+         anteriores, comparar cambios o trabajar en paralelo usando ramas, sin
+         sobrescribir el trabajo de nadie.</p>
+
+      <h2>Conceptos clave</h2>
+      <table>
+        <tr>
+          <th>Concepto</th>
+          <th>Significado</th>
+        </tr>
+        <tr>
+          <td><strong>Repositorio</strong></td>
+          <td>Carpeta del proyecto donde Git guarda todo el historial de cambios.</td>
+        </tr>
+        <tr>
+          <td><strong>Commit</strong></td>
+          <td>Una "fotografía" guardada del proyecto en un momento determinado.</td>
+        </tr>
+        <tr>
+          <td><strong>Rama (branch)</strong></td>
+          <td>Una línea de desarrollo independiente para probar cambios sin afectar el proyecto principal.</td>
+        </tr>
+        <tr>
+          <td><strong>Remoto</strong></td>
+          <td>Una copia del repositorio alojada en un servidor, como GitHub.</td>
+        </tr>
+      </table>
+
+      <h2>¿Por qué usar Git?</h2>
+      <p>Antes de Git, muchos proyectos se guardaban duplicando carpetas como
+         <em>"proyecto_final"</em>, <em>"proyecto_final2"</em> o <em>"proyecto_final_v3"</em>.
+         Git elimina ese problema: guarda cada cambio con su autor, fecha y mensaje,
+         permite recuperar cualquier versión anterior y evita perder trabajo aunque
+         varias personas editen los mismos archivos al mismo tiempo.</p>
+
+      <h2>Control de versiones centralizado vs. distribuido</h2>
+      <table>
+        <tr>
+          <th>Centralizado</th>
+          <th>Distribuido (Git)</th>
+        </tr>
+        <tr>
+          <td>Existe un único servidor con el historial completo.</td>
+          <td>Cada persona tiene una copia completa del historial en su equipo.</td>
+        </tr>
+        <tr>
+          <td>Si el servidor falla, se puede perder el historial.</td>
+          <td>El proyecto sigue existiendo aunque el servidor remoto falle.</td>
+        </tr>
+        <tr>
+          <td>Se necesita conexión constante para trabajar.</td>
+          <td>Se puede hacer commit, ver el historial y crear ramas sin internet.</td>
+        </tr>
+      </table>
+
+      <h2>Flujo de trabajo típico</h2>
+      <p>El ciclo de trabajo diario con Git suele seguir estos pasos:</p>
+      <table>
+        <tr>
+          <th>Paso</th>
+          <th>Comando</th>
+          <th>Qué hace</th>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td><code>git status</code></td>
+          <td>Revisar qué archivos cambiaron.</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><code>git add .</code></td>
+          <td>Preparar los cambios (staging).</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><code>git commit -m "mensaje"</code></td>
+          <td>Guardar los cambios en el historial.</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><code>git push</code></td>
+          <td>Subir los cambios al repositorio remoto.</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+  
+      <div class="video-wrapper">
+        <iframe src="https://www.youtube.com/embed/K0Em722eoTM" title="Video de Git" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+
+  <footer>
+    <p>tutorial de git</p>
+  </footer>
+
+</body>
+</html>
